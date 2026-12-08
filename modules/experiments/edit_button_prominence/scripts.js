@@ -1,5 +1,3 @@
-/* global mwEditorGrowth */
-// Change "edit" to "edit this page"
 ( function () {
 	if (
 		!document.documentElement.classList.contains( 'ext-editorgrowth-edit-button-prominence-v1-prominent' )

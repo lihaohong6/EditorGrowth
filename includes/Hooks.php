@@ -3,6 +3,7 @@
 namespace MediaWiki\Extension\EditorGrowth;
 
 use MediaWiki\Html\Html;
+use MediaWiki\MainConfigNames;
 use MediaWiki\Output\Hook\BeforePageDisplayHook;
 use Wikimedia\Minify\JavaScriptMinifier;
 use Wikimedia\ObjectCache\WANObjectCache;
@@ -46,6 +47,9 @@ class Hooks implements BeforePageDisplayHook {
 			$script = 'window.mwEditorGrowthForced=' . Html::encodeJsVar( $forced ) . ';' . $script;
 		}
 		$out->addHeadItem( 'editorgrowth', Html::inlineScript( $script ) );
+
+		// make wgArticlePath immediately available in RLCONF
+		$out->addJsConfigVars( 'wgArticlePath', $out->getConfig()->get( MainConfigNames::ArticlePath ) );
 	}
 
 	private static function buildScript( array $experiments ): string {

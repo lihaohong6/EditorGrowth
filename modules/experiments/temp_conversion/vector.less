@@ -1,0 +1,37 @@
+@import 'mediawiki.skin.variables.less';
+
+html.ext-editorgrowth-temp-conversion-v1-variant body.ext-editorgrowth-is-temp:not( .mw-special-CreateAccount ) {
+	#pt-userpage,
+	#pt-login,
+	#pt-logout,
+    /* stylelint-disable-next-line wikimedia/selector-class-prefix */
+	#pt-mytalk:has( > a.new ) {
+		display: none;
+	}
+
+	#pt-createaccount a span {
+		display: inline-flex;
+		align-items: center;
+		color: @color-progressive;
+		font-weight: bold;
+		vertical-align: text-top;
+	}
+
+	#pt-createaccount a span::before {
+		margin-right: 4px;
+		content: '';
+
+		.cdx-mixin-css-icon(
+			@param-icon: @cdx-icon-user-temporary,
+			@param-fill-color: currentcolor,
+			@param-size-icon: @size-icon-x-small,
+		);
+	}
+
+	#pt-createaccount::after {
+		margin: 0 0 0 0.5em;
+		color: @color-base;
+		content: '•';
+		user-select: none;
+	}
+}

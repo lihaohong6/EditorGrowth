@@ -4,5 +4,9 @@
 		"wikimedia/client",
 		"wikimedia/mediawiki"
 	],
-	"ignorePatterns": [ "vendor/**" ]
+	"ignorePatterns": [ "vendor/**" ],
+	"globals": {
+		"mwEditorGrowth": true,
+		"RLCONF": true
+	}
 }

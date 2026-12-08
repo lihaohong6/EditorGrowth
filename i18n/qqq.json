@@ -1,9 +1,13 @@
 {
 	"@metadata": {
 		"authors": [
-			"lihaohong6"
+			"lihaohong6",
+			"Dianliang233"
 		]
 	},
 	"editorgrowth-desc": "Description for the extension",
-	"editorgrowth-editthispage": "A longer description for the edit button to make it more prominent"
+	"editorgrowth-editthispage": "A longer description for the edit button to make it more prominent",
+	"editorgrowth-convert-account-cta": "Call to action for the create account button.",
+	"editorgrowth-user-edits": "Description of how many edits a user has made. No plural is available due to technical limitations. $1 is replaced with the number of edits.",
+	"editorgrowth-user-edits-link": "Link to a help page about editing. This is used in the user contributions link for non-logged-in users."
 }

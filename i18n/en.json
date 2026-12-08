@@ -1,9 +1,13 @@
 {
 	"@metadata": {
 		"authors": [
-			"lihaohong6"
+			"lihaohong6",
+			"Dianliang233"
 		]
 	},
 	"editorgrowth-desc": "A/B tests interface changes to measure their effect on converting readers into editors",
-	"editorgrowth-editthispage": "Edit this page"
+	"editorgrowth-editthispage": "Edit this page",
+	"editorgrowth-convert-account-cta": "Pick a username",
+	"editorgrowth-user-edits": "$1 edit",
+	"editorgrowth-user-edits-link": "Help:Editing"
 }

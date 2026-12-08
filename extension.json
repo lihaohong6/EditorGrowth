@@ -2,7 +2,8 @@
 	"name": "EditorGrowth",
 	"version": "0.1.0",
 	"author": [
-		"[https://github.com/lihaohong6 lihaohong6]"
+		"[https://github.com/lihaohong6 lihaohong6]",
+		"[https://github.com/Dianliang233 Dianliang233]"
 	],
 	"url": "https://www.mediawiki.org/wiki/Extension:EditorGrowth",
 	"descriptionmsg": "editorgrowth-desc",
@@ -53,6 +54,11 @@
 				"vector": "edit_button_prominence/vector.less",
 				"vector-2022": "edit_button_prominence/vector-2022.less",
 				"timeless": "edit_button_prominence/timeless.less"
+			}
+		},
+		"ext.editorGrowth.tempConversion": {
+			"skinStyles": {
+				"vector": "temp_conversion/vector.less"
 			}
 		}
 	},
