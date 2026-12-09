@@ -11,6 +11,8 @@ wfLoadExtension( 'EditorGrowth' );
 $wgEditorGrowthEnabledExperiments = [
 	'single-edit-tab-v1' => [],
 	'edit-button-prominence-v1' => [],
+	'temp-conversion-v1' => [],
+	'edit-count-contribs-v1' => [],
 ];
 ```
 

@@ -5,7 +5,6 @@
 		return;
 	}
 	document.addEventListener( 'DOMContentLoaded', () => {
-		console.log( mw );
 		const messages = mwEditorGrowth.experiments[ 'edit-count-contribs-v1' ].messages;
 
 		let contribsContainer = document.querySelector( '#pt-mycontris' );
