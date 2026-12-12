@@ -42,7 +42,7 @@ The `ExportData.php` maintenance script exports the database tables as JSON for 
 
 Use query param `?experiment=single-edit-tab-v1=source-only,some-experiment=some-bucket-name` to force enable an experiment with a specific bucket. This is for preview purposes and tracking is disabled for experiments shown this way.
 
-## Populate data
+## Populating data locally
 
 Visit the wiki anonymously. Check `localStorage` for your bucket assignment. Click the edit button to send data to the server. Follow up with account creation (optional) for some more variety in test data.
 
@@ -51,6 +51,38 @@ Visit the wiki anonymously. Check `localStorage` for your bucket assignment. Cli
 ```sh
 php maintenance/run.php EditorGrowth:ExportData --experiment single-edit-tab-v1 > data.json
 ```
+
+## User privacy
+
+Data is recorded only when both of these 2 conditions are true:
+1. The user is no logged in
+2. The user clicks the edit button
+
+In all other cases (user is logged in; user browses the wiki but never clicks the edit button), nothing is recorded in the backend.
+
+Once a logged-out user clicks the "edit" button, an event is recorded in the database tying this click event to a browser ID:
+
+| Event id | Experiment name | Browser ID         | Bucket     | Action     | Timestamp      |
+|----------|-----------------|--------------------|------------|------------|----------------|
+| 1        | some-experiment | some random hex ID | experiment | edit_click | 20261102104011 |
+| 2        | some-experiment | some random hex ID | experiment | edit_click | 20261102104410 |
+| 3        | some-experiment | some random hex ID | control    | edit_click | 20261102104609 |
+| 4        | some-experiment | some random hex ID | control    | edit_click | 20261102104822 |
+
+If the user never signs in to an account. This is the full extent of data collection.
+
+If the user does register or log in later, a separate table associates this browser ID with the registered user.
+
+| Browser ID         | Actor ID | Timestamp      |
+|--------------------|----------|----------------|
+| some random hex ID | 1        | 20261102104011 |
+| some random hex ID | 2        | 20261102104410 |
+| some random hex ID | 3        | 20261102104609 |
+| some random hex ID | 4        | 20261102104822 |
+
+Note that the actor ID is used to identify the user account. A browser ID can be associated with more than 1 actor ID. The main purpose of this design is to track the same user behind a temporary account and a full account. However, it could also inadvertently record the same user switching between alts, which might be a privacy concern for some users.
+
+All data is stored in the database without the means to retrieve them through the frontend. The only way data can be exported is through a backend maintenance script, so only system administrators have access to experiment data.
 
 ## Test
 All tests are written by AI and I have not read through them.
